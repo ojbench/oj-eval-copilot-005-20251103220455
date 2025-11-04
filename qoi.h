@@ -93,6 +93,9 @@ bool QoiEncode(uint32_t width, uint32_t height, uint8_t channels, uint8_t colors
             if (history[idx][0] == r && history[idx][1] == g && history[idx][2] == b && history[idx][3] == a) {
                 // QOI_OP_INDEX
                 QoiWriteU8(QOI_OP_INDEX_TAG | static_cast<uint8_t>(idx));
+                // update previous and (optionally) index
+                pre_r = r; pre_g = g; pre_b = b; pre_a = a;
+                history[idx][0] = r; history[idx][1] = g; history[idx][2] = b; history[idx][3] = a;
             } else {
                 int dr = static_cast<int>(r) - static_cast<int>(pre_r);
                 int dg = static_cast<int>(g) - static_cast<int>(pre_g);
